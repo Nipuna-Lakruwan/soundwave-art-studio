@@ -1,0 +1,16 @@
+# Added by Nipuna Lakruwan on 2026-11-28
+# Standard Node/Vite/macOS ignore rules for clean GitHub repository
+node_modules
+dist
+dist-ssr
+*.local
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+coverage

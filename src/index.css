@@ -1,0 +1,80 @@
+/*
+ * File: src/index.css
+ * Author: Nipuna Lakruwan
+ * Date: 2026-11-28
+ * Action: Added (new file; previously none)
+ * Description: Global Tailwind CSS v4 styles, editorial typography helpers, soft lavender-pearl
+ *              studio backdrop matching the Swiss gallery aesthetic, custom thin scrollbars,
+ *              and subtle recording pulse animations.
+ */
+
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-serif: 'Instrument Serif', Georgia, serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-sans);
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Soft editorial lavender-pearl ambient studio backdrop */
+/* Author: Nipuna Lakruwan | Date: 2026-11-28 */
+.studio-backdrop {
+  background:
+    radial-gradient(circle at 14% 18%, rgba(235, 224, 248, 0.9) 0%, transparent 48%),
+    radial-gradient(circle at 86% 22%, rgba(217, 226, 249, 0.85) 0%, transparent 50%),
+    radial-gradient(circle at 50% 88%, rgba(242, 228, 244, 0.85) 0%, transparent 55%),
+    #eeebf4;
+}
+
+/* Subtle custom scrollbars for the studio inspector panel */
+.thin-scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(20, 20, 24, 0.14);
+  border-radius: 9999px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(20, 20, 24, 0.28);
+}
+
+@keyframes recPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.2);
+  }
+}
+
+.animate-rec-pulse {
+  animation: recPulse 1.2s ease-in-out infinite;
+}
