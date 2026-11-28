@@ -8,6 +8,10 @@
  *              three audio input sources, five visual waveform engines, four editorial frames,
  *              six tactile DSP sliders, eight color themes + custom colors, scannable QR
  *              poster controls, snapshot history, shareable #preset= URLs, and PNG/SVG/WebM export.
+ * Change (2026-11-29 by Nipuna Lakruwan): The header export button said "Export 2x PNG" at every
+ *              width, which pushed the header 9px past a 375px phone screen and made the whole
+ *              page scroll sideways. The "PNG" word is now hidden below the sm breakpoint, the header
+ *              buttons use slightly tighter padding and gaps on phones, and the export label no longer wraps.
  */
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -579,9 +583,9 @@ export const StudioView: React.FC<StudioViewProps> = ({ config, onChangeConfig }
     <div className="studio-backdrop flex min-h-screen flex-col text-[#141418]">
       {/* Top Swiss Editorial Studio Header */}
       <header className="sticky top-0 z-30 border-b border-black/8 bg-white/80 backdrop-blur-md">
-        <div className="mx-auto flex h-14 max-w-[1600px] items-center justify-between gap-3 px-4 lg:px-6">
+        <div className="mx-auto flex h-14 max-w-[1600px] items-center justify-between gap-2 px-4 sm:gap-3 lg:px-6">
           {/* Left Brand Lockup */}
-          <div className="flex items-center gap-3">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
             <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#141418] text-white shadow-xs">
               <AudioWaveform className="h-4 w-4" />
             </div>
@@ -618,7 +622,7 @@ export const StudioView: React.FC<StudioViewProps> = ({ config, onChangeConfig }
             <button
               type="button"
               onClick={handleSaveSnapshot}
-              className="flex items-center gap-1.5 rounded-full border border-black/10 bg-white px-3 py-1.5 text-xs font-medium text-[#1b1b22] transition-colors hover:bg-[#f2f0f8]"
+              className="flex items-center gap-1.5 rounded-full border border-black/10 bg-white px-2.5 py-1.5 sm:px-3 text-xs font-medium text-[#1b1b22] transition-colors hover:bg-[#f2f0f8]"
               title="Save current variation to snapshot history"
             >
               <BookmarkPlus className="h-3.5 w-3.5" />
@@ -628,7 +632,7 @@ export const StudioView: React.FC<StudioViewProps> = ({ config, onChangeConfig }
             <button
               type="button"
               onClick={() => setHistoryOpen(true)}
-              className="flex items-center gap-1.5 rounded-full border border-black/10 bg-white px-3 py-1.5 text-xs font-medium text-[#1b1b22] transition-colors hover:bg-[#f2f0f8]"
+              className="flex items-center gap-1.5 rounded-full border border-black/10 bg-white px-2.5 py-1.5 sm:px-3 text-xs font-medium text-[#1b1b22] transition-colors hover:bg-[#f2f0f8]"
               title="Open saved snapshots"
             >
               <Clock className="h-3.5 w-3.5" />
@@ -638,7 +642,7 @@ export const StudioView: React.FC<StudioViewProps> = ({ config, onChangeConfig }
             <button
               type="button"
               onClick={() => void handleCopyPresetLink()}
-              className="flex items-center gap-1.5 rounded-full border border-black/10 bg-white px-3 py-1.5 text-xs font-medium text-[#1b1b22] transition-colors hover:bg-[#f2f0f8]"
+              className="flex items-center gap-1.5 rounded-full border border-black/10 bg-white px-2.5 py-1.5 sm:px-3 text-xs font-medium text-[#1b1b22] transition-colors hover:bg-[#f2f0f8]"
               title="Copy shareable #preset= URL"
             >
               {copiedLink ? (
@@ -653,10 +657,10 @@ export const StudioView: React.FC<StudioViewProps> = ({ config, onChangeConfig }
               type="button"
               onClick={handleExportPng}
               disabled={exportBusy !== null}
-              className="flex items-center gap-1.5 rounded-full bg-[#141418] px-3.5 py-1.5 text-xs font-medium text-white shadow-xs transition-colors hover:bg-[#2a2a34] disabled:opacity-50"
+              className="flex items-center gap-1.5 rounded-full bg-[#141418] px-3 py-1.5 whitespace-nowrap sm:px-3.5 text-xs font-medium text-white shadow-xs transition-colors hover:bg-[#2a2a34] disabled:opacity-50"
             >
               <Download className="h-3.5 w-3.5" />
-              <span>Export {config.exportScale}x PNG</span>
+              <span>Export {config.exportScale}x<span className="hidden sm:inline"> PNG</span></span>
             </button>
           </div>
         </div>
